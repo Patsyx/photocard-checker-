@@ -44,7 +44,7 @@ markdown code fence รูปแบบ:
   "verdict_th": "<คำแปลไทย>",
   "summary": "<สรุป 1-2 ประโยค>",
   "observations": [{"type": "positive หรือ concern", "text": "<ข้อสังเกต>"}],
-  "disclaimer": "<คำเตือน>"
+  "disclaimer": "<คำเตือนภาษาไทย เขียนโทนมืออาชีพ เช่น 'ผลลัพธ์เป็นการประเมินเชิงเทคนิคเบื้องต้น แนะนำให้ตรวจสอบเพิ่มเติมก่อนตัดสินใจซื้อขาย' — ต้องคงความหมายว่านี่ไม่ใช่การยืนยันความแท้แบบเบ็ดเสร็จ แต่ไม่ต้องพูดว่า 'ไม่ใช่ 100%' ตรงๆ>"
 }
 ให้มี observations 3-7 ข้อ
 เกณฑ์: >=70 Likely Authentic, 40-69 Needs Manual Review, <40 Suspicious
@@ -87,7 +87,8 @@ def analyze(front_bytes, front_type, back_bytes=None, back_type=None) -> dict:
 
 
 st.title("✧ PC Check")
-st.caption("AI ช่วยดูสัญญาณคุณภาพภาพเบื้องต้นของ photo card K-pop — ไม่ใช่การยืนยันของแท้ 100%")
+st.caption("ระบบวิเคราะห์คุณภาพภาพด้วย Claude AI Vision เพื่อประเมินความเป็นไปได้ของความแท้เบื้องต้น")
+st.caption("ผลลัพธ์เป็นการประเมินเชิงเทคนิคเบื้องต้น เหมาะสำหรับใช้ประกอบการตัดสินใจร่วมกับการตรวจสอบเพิ่มเติม")
 
 front_file = st.file_uploader("อัปโหลดรูปหน้าการ์ด", type=["jpg", "jpeg", "png", "webp"])
 back_file = st.file_uploader("อัปโหลดรูปหลังการ์ด (ไม่บังคับ)", type=["jpg", "jpeg", "png", "webp"])
